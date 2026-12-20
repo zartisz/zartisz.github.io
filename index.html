@@ -1,8 +1,65 @@
-<!DOCTYPE HTML>
-  <HEAD>
-    <meta charset="UTF-8">
-    <title> yooo test </title>
-  </HEAD>
-  <body>
-    <h1>Sveiki!</h1> <p>Esmu Artis Zeimuls</p>
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f2"><meta name="description" content="A personal anime archive.">
+<title>ARCHIVE.</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">ARCHIVE<span>.</span></a>
+  <nav><a href="#collection">Collection</a><a href="#rankings">Rankings</a><a href="#about">About</a></nav>
+  <button class="outline" id="manageBtn">Manage</button>
+</header>
+<main>
+<section id="home" class="view">
+  <div class="hero"><p class="eyebrow">PERSONAL ANIME ARCHIVE · <span id="year"></span></p>
+  <h1>A collection of<br><em>stories &amp; memories.</em></h1>
+  <p class="intro">A personal record of the anime I've watched, the ratings I've given, and the stories that stayed with me.</p>
+  <a class="under" href="#collection">Explore collection ↓</a></div>
+  <div class="stats"><div><b id="total">0</b><span>Completed</span></div><div><b id="average">—</b><span>Average rating</span></div><div><b id="top">—</b><span>Highest rated</span></div></div>
+  <div class="section-head"><div><p class="eyebrow">SELECTED TITLES</p><h2>From the archive.</h2></div><a class="under" href="#collection">View all ↗</a></div>
+  <div id="featured" class="grid"></div>
+</section>
+<section id="collection" class="view hidden">
+  <div class="page-head"><p class="eyebrow">THE LIBRARY</p><h1>Collection<span>.</span></h1><p>Every title in the archive.</p></div>
+  <div class="tools"><input id="search" placeholder="Search titles…"><select id="status"><option value="all">All statuses</option><option>Completed</option><option>Watching</option><option>Planned</option><option>Dropped</option></select><select id="sort"><option value="rating">Highest rated</option><option value="title">Title A–Z</option><option value="year">Newest year</option></select></div>
+  <div id="collectionGrid" class="grid"></div><p id="emptyCollection" class="empty hidden">No titles found.</p>
+</section>
+<section id="rankings" class="view hidden">
+  <div class="page-head"><p class="eyebrow">THE PERSONAL ORDER</p><h1>Rankings<span>.</span></h1><p>From most to least preferred. You can manually adjust the order in Manage.</p></div>
+  <div class="ranking-tools"><div class="toggle"><button class="selected" data-view="list">List</button><button data-view="posters">Posters</button></div><span id="rankMode" class="subtle"></span></div>
+  <div id="rankList"></div><div id="rankGrid" class="grid hidden"></div><p id="emptyRank" class="empty hidden">Your rankings will appear here once you add anime.</p>
+</section>
+<section id="about" class="view hidden">
+  <div class="page-head about"><p class="eyebrow">ABOUT THIS ARCHIVE</p><h1>A personal<br><em>catalogue.</em></h1><p>A collection of anime, personal ratings and notes. No algorithms deciding what matters — just my own record.</p></div>
+</section>
+<section id="detail" class="view hidden"><button class="back" id="back">← Back</button><div id="detailBody"></div></section>
+<section id="manage" class="view hidden">
+  <div class="page-head"><p class="eyebrow">LOCAL EDITOR</p><h1>Manage<span>.</span></h1><p>Add titles, edit information and arrange your rankings. Export your data when you're done.</p></div>
+  <div class="notice"><b>Important:</b> Changes made here are saved in this browser only. To publish them for everyone, use <b>Export data</b>, then replace <code>data.json</code> in your GitHub repository with the downloaded file.</div>
+  <div class="manage-bar"><button class="dark" id="addBtn">＋ Add anime</button><label>Ranking <select id="mode"><option value="rating">Automatic · rating</option><option value="manual">Manual order</option></select></label></div>
+  <div class="data-actions"><button class="light" id="exportBtn">↓ Export data.json</button><label class="light file-label">↑ Import data.json<input id="importFile" type="file" accept="application/json"></label><button class="light" id="resetBtn">Reset local edits</button></div>
+  <div id="adminList"></div>
+</section>
+</main>
+<footer><span>ARCHIVE.</span><span>PERSONAL COLLECTION · <span id="footerYear"></span></span></footer>
+
+<dialog id="editor">
+<form id="animeForm" class="form">
+<div class="form-head"><div><p class="eyebrow">ARCHIVE ENTRY</p><h2 id="formHeading">Add anime.</h2></div><button type="button" class="x" id="close">×</button></div>
+<input type="hidden" id="entryId">
+<div class="fields">
+<label class="wide">Title *<input id="title" required maxlength="180" placeholder="Anime title"></label>
+<label>Original title<input id="original"></label><label>Year<input id="yearInput" type="number" min="1900" max="2100"></label>
+<label>Episodes<input id="episodes" type="number" min="1"></label><label>Rating / 10<input id="rating" type="number" min="0" max="10" step=".1"></label>
+<label>Status<select id="entryStatus"><option>Completed</option><option>Watching</option><option>Planned</option><option>Dropped</option></select></label>
+<label>Completed date<input id="date" type="date"></label><label class="wide">Poster image URL or repo path<input id="poster" placeholder="assets/posters/title.jpg"><small>Upload the poster to your GitHub repository, then enter its path here.</small></label>
+<label class="wide">Genres<input id="genres" placeholder="Drama, Sci-fi, Romance"></label>
+<label class="wide">Personal notes<textarea id="review" rows="5" placeholder="Your thoughts…"></textarea></label>
+<label class="wide check"><input id="favorite" type="checkbox"> Mark as favourite</label>
+</div><p id="error" class="error"></p><div class="form-actions"><button type="button" class="light" id="cancel">Cancel</button><button class="dark" type="submit">Save entry</button></div>
+</form></dialog>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
